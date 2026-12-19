@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Merry Christmas, Skibidi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@300;400;500&family=Dancing+Script:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head><body>
+<canvas id="snow"></canvas><canvas id="fw"></canvas>
+
+<section id="welcome" class="screen active">
+  <svg class="tree" viewBox="0 0 120 150" aria-hidden="true">
+    <polygon points="60,8 92,60 28,60" fill="#12315f"/><polygon points="60,36 100,98 20,98" fill="#173b73"/><polygon points="60,70 108,134 12,134" fill="#1c4585"/>
+    <rect x="54" y="134" width="12" height="14" fill="#c9a24b"/>
+    <polygon class="star" points="60,0 63,7 70,7 64,12 66,19 60,15 54,19 56,12 50,7 57,7" fill="#e8c872"/>
+    <circle class="l" cx="50" cy="52" r="3"/><circle class="l d1" cx="72" cy="86" r="3"/><circle class="l d2" cx="40" cy="112" r="3"/><circle class="l d3" cx="82" cy="120" r="3"/><circle class="l d1" cx="60" cy="96" r="3"/>
+  </svg>
+  <h1>Merry Christmas, Skibidi! 🎄</h1>
+  <p class="sub">A little Christmas surprise made especially for you.</p>
+  <button class="btn" data-go="gift">Open Your Surprise</button>
+</section>
+
+<section id="gift" class="screen">
+  <div class="glass center">
+    <h2>Something is waiting for you</h2>
+    <div id="giftbox" class="giftbox" tabindex="0" role="button" aria-label="Open the gift">
+      <div class="lid"></div><div class="boxbody"></div><div class="glow"></div>
+    </div>
+    <p id="giftHint" class="sub">Tap the gift to open it</p>
+    <div id="giftMsg" class="reveal hidden">
+      <p class="script">Every Christmas deserves a little magic, and this one is yours.</p>
+      <p>I'd love to know what would make your Christmas brighter.</p>
+      <button class="btn" data-go="wishlist">Continue to My Wishlist</button>
+    </div>
+  </div>
+</section>
+
+<section id="wishlist" class="screen">
+  <div class="glass wide">
+    <h2>What would you like to receive for Christmas?</h2>
+    <p class="sub small">Choose one or more.</p>
+    <div id="gifts" class="grid"></div>
+    <label class="other"><span>Other</span><input id="otherText" type="text" maxlength="120" placeholder="Something else you'd love…"></label>
+    <p id="giftErr" class="err"></p>
+    <button class="btn" id="toDelivery">Next</button>
+  </div>
+</section>
+
+<section id="delivery" class="screen">
+  <form id="form" class="glass wide" novalidate>
+    <h2>Where should your Christmas surprise be delivered?</h2>
+    <label>Full Name *<input name="fullName" autocomplete="name"><small class="err"></small></label>
+    <label>Complete Delivery Address *<input name="address" autocomplete="street-address"><small class="err"></small></label>
+    <div class="row">
+      <label>City / Municipality *<input name="city"><small class="err"></small></label>
+      <label>Province *<input name="province"><small class="err"></small></label>
+    </div>
+    <div class="row">
+      <label>Contact Number (optional)<input name="phone" type="tel" autocomplete="tel"><small class="err"></small></label>
+      <label>Email Address *<input name="email" type="email" autocomplete="email"><small class="err"></small></label>
+    </div>
+    <label>Special delivery instructions (optional)<textarea name="notes" rows="3" maxlength="300"></textarea></label>
+    <p class="privacy">Privacy notice: your information will only be used for this Christmas surprise and its delivery, and will not be shared with anyone else.</p>
+    <p id="formErr" class="err"></p>
+    <div class="row"><button type="button" class="btn ghost" data-go="wishlist">Back</button><button type="submit" class="btn" id="submitBtn">Send My Wishes</button></div>
+  </form>
+</section>
+
+<section id="done" class="screen">
+  <div class="doneText">
+    <h1 id="d1" class="fade">Your Christmas wishes have been received, Skibidi!</h1>
+    <p id="d2" class="sub fade">May your Christmas be filled with happiness, warmth, and beautiful memories.</p>
+    <button id="d3" class="btn fade" data-go="letter">Open Your Letter</button>
+  </div>
+</section>
+
+<section id="letter" class="screen">
+  <div class="center">
+    <div id="env" class="env" tabindex="0" role="button" aria-label="Open the envelope">
+      <div class="paper"><pre id="letterText" class="script"></pre></div>
+      <div class="front"></div><div class="flap"></div><div class="seal">❄</div>
+    </div>
+    <p id="envHint" class="sub">Tap the envelope to open</p>
+  </div>
+</section>
+
+<script type="module" src="js/app.js"></script>
+</body></html>

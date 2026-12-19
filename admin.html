@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="css/style.css">
+<style>body{overflow:auto}.screen{position:static;opacity:1;visibility:visible;min-height:100vh;justify-content:flex-start}
+.sub-card{text-align:left;margin:16px auto}.k{color:var(--baby);font-size:.8rem;margin-top:10px}
+select{padding:10px;border-radius:10px;background:#0d2252;color:#fff;border:1px solid var(--silver)}
+.toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:var(--gold);color:#04122e;padding:12px 22px;border-radius:30px;z-index:9;font-weight:500}
+.badge{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.8rem;background:#2d5fa8}.badge.completed{background:#2f8f5b}.badge.processing{background:#b98b1f}</style></head>
+<body><canvas id="snow" style="display:none"></canvas><canvas id="fw" style="display:none"></canvas>
+<main class="screen">
+ <form id="login" class="glass"><h2>Admin Login</h2>
+  <label>Email<input id="em" type="email" required autocomplete="username"></label>
+  <label>Password<input id="pw" type="password" required autocomplete="current-password"></label>
+  <p id="lerr" class="err"></p><button class="btn">Sign in</button></form>
+ <section id="dash" class="hidden" style="width:min(96vw,760px)">
+  <h2>Submissions</h2><button id="out" class="btn ghost">Sign out</button><p id="derr" class="err"></p><div id="list"></div>
+ </section>
+</main>
+<script type="module" src="js/admin.js"></script></body></html>
